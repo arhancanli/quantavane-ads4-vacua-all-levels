@@ -1,0 +1,20 @@
+[0] g sector dimension 22
+[0] |S Si - 1| <= 5.348672256514072e-15 norm S 9.861545523262373
+[0] V in -5.9289681125984159517 -5.928968112598347058
+[5] extended precision unit 5.421010862427522e-20 |gradient in the sector| <= 5.315454658136544e-14 |Y| 56.08080177513132
+[5] gauge directions 4 (expected 4) nonzero Hessian eigenvalues from 0.014680409664882522 to 1.0989423484535508 KANTOROVICH h = 1.4263353133497588e-06 radius 5.12548840824301e-12
+[5] transversality singular value 0.9999999999999993 errors 2.5188993398683523e-12
+[10] full gradient (70 directions) norm <= 6.2105862315221006e-12
+[15] L^2 = 0.25299512014791764 operator norm errors: M0 1.9e-06 G 5.1e-09 N 1.2e-06
+[15] level 0, first term of (6): [-2.18141 -2.13338 -2.13338 -2.09758] ... [5.48592 5.70582 6.67265]
+[15] lowest eigenvalue of Q (numerical) 0.0019938333383074927 parameters t, phi, s 0.6099999999999999 -0.05085714285714287 0.09769783357319542
+[16] LEMMA l >= 7 certified (error bound 4.4e-05 < shift 1e-03)
+[36] P_6 block 0 dimension 16260 POSITIVE (error bound 3.2e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.13338
+[54] P_6 block 1 dimension 16140 POSITIVE (error bound 3.2e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.09758
+[73] P_6 block 2 dimension 16140 POSITIVE (error bound 3.2e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.09758
+[91] P_6 block 3 dimension 16140 POSITIVE (error bound 3.2e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.18141
+[95] P_5 block 0 dimension 8040 POSITIVE (error bound 2.6e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.98640
+[98] P_5 block 1 dimension 8100 POSITIVE (error bound 2.6e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.02547
+[102] P_5 block 2 dimension 8100 POSITIVE (error bound 2.6e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.02547
+[105] P_5 block 3 dimension 8100 POSITIVE (error bound 2.6e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.98640
+RESULT -5.9289681 g all levels stable: A L^2 > -9/4 at every level (0..6 by Cholesky, >= 7 by the lemma)

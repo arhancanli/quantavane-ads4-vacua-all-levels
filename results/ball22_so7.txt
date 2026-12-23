@@ -1,0 +1,22 @@
+[   0] integer identities: linear and quadratic constraint, structure constants, sign of T, sign changes: OK
+[   7] so7 iteration 0 V (units of 2011.08542) [-19.614907290177 +/- 4.59e-13] gradient <= 4.838e-16 step <= 5.937e-16
+[  13] so7 iteration 1 V (units of 2011.08542) [-19.614907290177 +/- 4.59e-13] gradient <= 1.765e-31 step <= 2.160e-31
+[  21] so7 iteration 2 V (units of 2011.08542) [-19.614907290177 +/- 4.59e-13] gradient <= 3.451e-58 step <= 1.818e-57
+[  21] so7 dimension of the invariant sector 22 slice 21  beta <= 2.230e+01  K3 <= 3.389e+03  eta <= 1.818e-57  beta K3 eta <= 1.375e-52
+[  21] so7 gauge directions used 1  norm of the inverse of (slice, gauge) <= 4.589e+00
+[  21] so7 exact critical point within 3.637e-57 of the point used
+[  43] so7 mass^2 L^2 at level 0, two lowest and two highest: [-2.4 -2.4  2.4  6. ]
+[  43] so7 levels >= 2, block 0, dimension 376: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00262)
+[  43] so7 levels >= 2, block 1, dimension 388: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00262)
+[  44] so7 levels >= 2, block 2, dimension 388: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00262)
+[  44] so7 levels >= 2, block 3, dimension 388: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00262)
+[  44] so7 polynomials of degree 1, block 0, dimension 118: NOT CERTIFIED
+[  44] so7 polynomials of degree 1, block 1, dimension 124: NOT CERTIFIED
+[  45] so7 polynomials of degree 1, block 2, dimension 124: NOT CERTIFIED
+[  45] so7 polynomials of degree 1, block 3, dimension 124: NOT CERTIFIED
+[  45] so7 polynomials of degree 0, block 0, dimension 22: NOT CERTIFIED
+[  45] so7 polynomials of degree 0, block 1, dimension 16: NOT CERTIFIED
+[  45] so7 polynomials of degree 0, block 2, dimension 16: NOT CERTIFIED
+[  45] so7 polynomials of degree 0, block 3, dimension 16: NOT CERTIFIED
+[  45] so7 refused
+RESULT OK so7: refused (ball arithmetic, exact integer factorisations, 45 s)

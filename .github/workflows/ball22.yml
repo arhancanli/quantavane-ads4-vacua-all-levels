@@ -1,0 +1,65 @@
+name: Vacuum P23715872
+on:
+  push:
+    paths: ['programs/ball22/**', '.github/workflows/ball22.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# Vacuum (g) = P23715872 of arXiv:2011.08542. Main certificate with the control so7 (a vacuum with a known tachyon, which the program must refuse) and the G2 vacuum, then the second proof and the numerical check.
+jobs:
+  ball:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        key: [so7, G2, g]
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs/ball22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy==2.5.5 scipy==1.18.1 python-flint==0.9.0
+      - run: |
+          echo "e3ddfe73da174478053677f54e2c834c36256ba3974d7d32a8fb5aabe7de68ad  ball22.py" | sha256sum -c -
+          echo "50c4ebe938feacff97a22af9d0a8713843041e4fa974beacb952f5d1b3b7b9c0  input.json" | sha256sum -c -
+      - run: python3 ball22.py ${{ matrix.key }} 2>&1 | tee out_ball22_${{ matrix.key }}.txt
+      - run: test "$(grep -c '^RESULT' out_ball22_${{ matrix.key }}.txt)" -eq 1 && grep -q '^RESULT OK' out_ball22_${{ matrix.key }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ball22-${{ matrix.key }}
+          path: programs/ball22/out_ball22_*.txt
+  second:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [radii, check]
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy scipy
+      - name: Second proof
+        if: matrix.part == 'radii'
+        working-directory: programs/radii
+        run: |
+          cp ../ball22/points.json points.json
+          python3 cert.py g auto --eig 2>&1 | tee out_cert_g.txt
+          grep -q '^RESULT .*all levels stable' out_cert_g.txt
+      - name: Numerical check
+        if: matrix.part == 'check'
+        working-directory: programs/ball22
+        run: |
+          python3 second_cert.py g auto 2>&1 | tee out_check_g.txt
+          grep -q '^RESULT .*all levels stable' out_check_g.txt

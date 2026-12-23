@@ -1,0 +1,23 @@
+[   0] integer identities: linear and quadratic constraint, structure constants, sign of T, sign changes: OK
+[   7] g iteration 0 V (units of 2011.08542) [-23.715872450394 +/- 4.75e-13] gradient <= 1.917e-15 step <= 1.525e-14
+[  14] g iteration 1 V (units of 2011.08542) [-23.715872450394 +/- 4.75e-13] gradient <= 4.031e-29 step <= 3.428e-28
+[  22] g iteration 2 V (units of 2011.08542) [-23.715872450394 +/- 4.75e-13] gradient <= 2.358e-56 step <= 6.593e-55
+[  22] g dimension of the invariant sector 22 slice 18  beta <= 7.117e+01  K3 <= 8.087e+03  eta <= 6.593e-55  beta K3 eta <= 3.795e-49
+[  22] g gauge directions used 4  norm of the inverse of (slice, gauge) <= 4.348e+00
+[  22] g exact critical point within 1.319e-54 of the point used
+[  42] g mass^2 L^2 at level 0, two lowest and two highest: [-2.181405 -2.133382  5.705819  6.672649]
+[  42] g printed level 0 values of 2011.08542, Appendix C: 70 values, largest deviation 0.4918 units of the last printed digit, V -23.715872 OK
+[  42] g levels >= 7, block 0, dimension 376: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00360)
+[  42] g levels >= 7, block 1, dimension 388: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00219)
+[  43] g levels >= 7, block 2, dimension 388: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00219)
+[  43] g levels >= 7, block 3, dimension 388: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00360)
+[ 132] g polynomials of degree 6, block 0, dimension 16260: A L^2 + 9/4 > 3.086e-02
+[ 220] g polynomials of degree 6, block 1, dimension 16140: A L^2 + 9/4 > 3.087e-02
+[ 306] g polynomials of degree 6, block 2, dimension 16140: A L^2 + 9/4 > 3.086e-02
+[ 393] g polynomials of degree 6, block 3, dimension 16140: A L^2 + 9/4 > 3.087e-02
+[ 406] g polynomials of degree 5, block 0, dimension 8040: A L^2 + 9/4 > 3.108e-02
+[ 420] g polynomials of degree 5, block 1, dimension 8100: A L^2 + 9/4 > 3.108e-02
+[ 432] g polynomials of degree 5, block 2, dimension 8100: A L^2 + 9/4 > 3.108e-02
+[ 446] g polynomials of degree 5, block 3, dimension 8100: A L^2 + 9/4 > 3.108e-02
+[ 446] g A L^2 + 9/4 > 9.766e-04 at every level (0..6 directly, >= 7 by the lemma)
+RESULT OK g: A L^2 > -9/4 at every level (ball arithmetic, exact integer factorisations, 446 s)
