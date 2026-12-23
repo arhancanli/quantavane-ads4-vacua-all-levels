@@ -73,7 +73,7 @@ def gauge(name,P,n,d):
         if tau==-1:   # M = M0' + M2 + (a X_CA^B + b X_AB^C) P_AD,I P_BD,J T_C - Pi^T Pi/6 with free a, b : gauge invariance decides
             as_=lambda N:(N-N.transpose(0,2,1))/2; tu=np.einsum('mxy,iy->mix',T,u,optimize=True); r0=(P.M0+P.P0.T@P.P0/6)@u-np.einsum('mxy,miy->ix',T,np.tensordot(P.G,tu,1),optimize=True)-Pt(Pi(u))/6
             a1=P.ap(as_(P.Na),u); a2=P.ap(as_(P.Nc),u); c,res,_,_=np.linalg.lstsq(np.stack([a1.ravel(),a2.ravel()],1),-r0.ravel(),rcond=None); out.append('gauge invariance gives (a,b) = (%.6f, %.6f), rel. residual %.1e'%(c[0],c[1],np.linalg.norm(r0+c[0]*a1+c[1]*a2)/np.linalg.norm(r0)))
-    say('(G)',name,'level',n,'; '.join(out))
+    say('(G)',name,'level',n,'; '.join(out)); return bool(abs(c[0]+4)<1e-6 and abs(c[1]-24)<1e-6)
 def c2(p,q): return p*(p+5)/3+q*(q+3)+p*q
 def so8():
     X8,l,q=emb('so8'); B=pbasis(1); P=Pt(X8,np.eye(56),B,8); say('constraints',l,q,'SO(8): V',P.V,'gradient',abs(P.grad()).max()); ok=1
@@ -106,7 +106,7 @@ def n1(levels):
         as_=lambda N:(N-N.transpose(0,2,1))/2; A0=np.kron(P.M0+P.P0.T@P.P0/6,np.eye(T.shape[1]))-np.kron(np.eye(70),np.einsum('mn,mxy,nyz->xz',P.G,T,T,optimize=True))
         for a,b,name in ((-4,24,'Proposition 3 of the paper'),(-4,-48,'ratio 12 instead of -6'),(4,-24,'sign of T reversed')):
             NN=sum(np.kron(a*as_(P.Na)[m]+b*as_(P.Nc)[m],T[m]) for m in range(21)); f=np.linalg.eigvalsh(Z.T@(A0+NN)@Z)*P.L2; dv=abs(f-kn).max(); ok&=(dv<1e-7)==(b==24); say('  reordered form with (a,b) = (%d,%d), %s: deviation %.1e, lowest %.5f'%(a,b,name,dv,f[0]))
-        if n==1: gauge('N=1 G2',P,n,7)
+        if n==1: ok&=gauge('N=1 G2',P,n,7)
     print('RESULT n1 levels',levels,'ok' if ok else 'FAILED')
 def one(key):
     J=json.load(open('points.json'))[key]; X,l,q=emb('iso7'); B=pbasis(1); P=Pt(X,expm(np.tensordot(np.array(J['phi']),B,1)),B,7); L2=P.L2; say(key,'V',P.V,'gradient',abs(P.grad()).max(),'lemma parameters',J['lemma'],'l0',J['l0'])
@@ -118,11 +118,11 @@ def one(key):
     KK=np.kron(G+w4-s*np.eye(21),np.eye(70))+ph*np.einsum('ijk,kab->iajb',cs,N,optimize=True).reshape(1470,1470); Q=np.zeros((1540,1540)); Q[:70,:70]=A0+(2.25+s*l0*(l0+5))*np.eye(70); Q[70:,70:]=KK; Q[:70,70:]=(1+5*ph)*N.transpose(1,0,2).reshape(70,1470)/2; Q[70:,:70]=Q[:70,70:].T
     say('Q asymmetry %.1e, smallest eigenvalue of Q %.6f'%(abs(Q-Q.T).max(),(qm:=np.linalg.eigvalsh(Q)[0]))); res=[]
     for n in (1,2):
-        T=harm(n,7); d=T.shape[1]; gauge(key,P,n,7); M,Pi,Pt_=P.form(T,-1); MM=np.empty((70*d,70*d)); PP=np.empty((56*d,70*d)); e=np.zeros((70,d))
+        T=harm(n,7); d=T.shape[1]; gi=gauge(key,P,n,7); M,Pi,Pt_=P.form(T,-1); MM=np.empty((70*d,70*d)); PP=np.empty((56*d,70*d)); e=np.zeros((70,d))
         for k in range(70*d): e.flat[k]=1; MM[:,k]=M(e).ravel(); PP[:,k]=Pi(e).ravel(); e.flat[k]=0
         MM*=L2; C=PP.T@PP; w,U=np.linalg.eigh(C); r=int((w>1e-8*w[-1]).sum()); Z=U[:,:70*d-r]; phm=np.linalg.eigvalsh(Z.T@((MM+MM.T)/2)@Z); A=(MM+MM.T)/2+L2*C/6; am=np.linalg.eigvalsh(A)[0]
         u=rng.normal(size=70*d); w=np.einsum('mxy,iy->mix',T,u.reshape(70,d),optimize=True).reshape(1470,d); uw=np.concatenate([u.reshape(70,d),w]); v1=u@A@u+2.25*u@u; v2=(uw*(Q@uw)).sum()+s*(n*(n+5)-l0*(l0+5))*(u@u)
-        say('(V)',key,'level',n,'asymmetry %.1e'%abs(MM-MM.T).max(),'rank Pi',r,'= 28 *',r/28,'physical',70*d-r,'lowest physical masses',np.round(phm[:4],5),'lowest A %.5f'%am,'lemma identity %.12g %.12g'%(v1,v2)); res.append(abs(v1-v2)<1e-7*abs(v1) and phm[0]>=am-1e-8 and am>-2.25)
+        say('(V)',key,'level',n,'asymmetry %.1e'%abs(MM-MM.T).max(),'rank Pi',r,'= 28 *',r/28,'physical',70*d-r,'lowest physical masses',np.round(phm[:4],5),'lowest A %.5f'%am,'lemma identity %.12g %.12g'%(v1,v2)); res.append(gi and abs(v1-v2)<1e-7*abs(v1) and phm[0]>=am-1e-8 and am>-2.25)
     print('RESULT vac',key,'ok' if all(res) and qm>0 else 'FAILED')
 if __name__=='__main__':
     m=sys.argv[1] if len(sys.argv)>1 else ''
