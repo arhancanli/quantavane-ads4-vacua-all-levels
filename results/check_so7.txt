@@ -1,0 +1,24 @@
+[0] constraints: linear 0.0 quadratic 0.0
+[1] G2 level 1 (want 0x154 1.5x128 5x108 6x56 9x42 12x2): 0x154 1.5x128 5x108 6x56 9x42 12x2
+[1] so7 V -4.903726822544367 level 0, first term [-2.4 -2.4 -2.4]
+[2] after reordering: |antisymmetric part| 36.661, r - G x 1 = 4.2e-15, n antisymmetric up to 0.0e+00
+[2] reordering identity on a random element of level space P_3 53053.4616773382 53053.4616773382
+[38] lemma at l0 = 2 best (margin,t,f,s) (0.588413835868131, 0.6000000000000001, -0.12000000000000001, 0.10975999999646534)
+[38] smallest eigenvalue of the lemma matrix 0.002239999999928144
+[39] P_1 block 0 dimension 62 lowest eigenvalue -2.400000
+[39] P_1 block 1 dimension 62 lowest eigenvalue -2.400000
+[40] P_1 block 2 dimension 62 lowest eigenvalue -2.400000
+[41] P_1 block 3 dimension 62 lowest eigenvalue -2.400000
+[41] P_1 block 4 dimension 56 lowest eigenvalue -2.400000
+[42] P_1 block 5 dimension 62 lowest eigenvalue -2.400000
+[43] P_1 block 6 dimension 62 lowest eigenvalue -2.400000
+[44] P_1 block 7 dimension 62 lowest eigenvalue -2.400000
+[44] P_0 block 0 dimension 14 lowest eigenvalue -2.400000
+[44] P_0 block 1 dimension 8 lowest eigenvalue -2.400000
+[44] P_0 block 2 dimension 8 lowest eigenvalue -2.400000
+[44] P_0 block 3 dimension 8 lowest eigenvalue -2.400000
+[44] P_0 block 4 dimension 8 lowest eigenvalue -2.400000
+[44] P_0 block 5 dimension 8 lowest eigenvalue -2.400000
+[44] P_0 block 6 dimension 8 lowest eigenvalue -2.400000
+[44] P_0 block 7 dimension 8 lowest eigenvalue -2.400000
+RESULT 2 so7 lowest eigenvalue on levels 0..1: -2.400000; not confirmed

@@ -1,0 +1,33 @@
+[   0] integer identities: linear and quadratic constraint, structure constants, sign of T, sign changes: OK
+[   0] c refined point agrees with Table I, largest difference 4.1e-05
+[   0] c V (units of 2011.08542) [-23.5126897603 +/- 3.85e-11]  -3/V [0.5103627072 +/- 1.70e-11]  equal to the superpotential formula
+[  20] c dimension of the invariant sector 14  |gradient| <= 8.666e-58  beta <= 2.180e+01  K3 <= 7.679e+03  eta <= 1.325e-56  beta K3 eta <= 2.218e-51
+[  20] c exact critical point within 2.650e-56 of the point used
+[  21] c mass^2 L^2 at level 0, two lowest and two highest: [-1.964222 -1.964222  5.286625  6.727398]
+[  21] c printed level 0 values of 2011.08542, Appendix C: 70 values, largest deviation 0.4904 units of the last printed digit, V -23.512690 OK
+[  21] c levels >= 5, block 0, dimension 182: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00240)
+[  21] c levels >= 5, block 1, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.01655)
+[  21] c levels >= 5, block 2, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00240)
+[  21] c levels >= 5, block 3, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.01655)
+[  21] c levels >= 5, block 4, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.01655)
+[  21] c levels >= 5, block 5, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00240)
+[  21] c levels >= 5, block 6, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.01655)
+[  22] c levels >= 5, block 7, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00240)
+[  28] c lowest A L^2, polynomials of degree 4, block 0, dimension 1890: positive, smallest eigenvalue > 9.766e-04 (numerically -1.75110)
+[  34] c lowest A L^2, polynomials of degree 4, block 1, dimension 1830: positive, smallest eigenvalue > 9.766e-04 (numerically -1.96422)
+[  40] c lowest A L^2, polynomials of degree 4, block 2, dimension 1830: positive, smallest eigenvalue > 9.766e-04 (numerically -1.75110)
+[  46] c lowest A L^2, polynomials of degree 4, block 3, dimension 1830: positive, smallest eigenvalue > 9.766e-04 (numerically -1.96422)
+[  51] c lowest A L^2, polynomials of degree 4, block 4, dimension 1830: positive, smallest eigenvalue > 9.766e-04 (numerically -1.96422)
+[  57] c lowest A L^2, polynomials of degree 4, block 5, dimension 1830: positive, smallest eigenvalue > 9.766e-04 (numerically -1.75110)
+[  63] c lowest A L^2, polynomials of degree 4, block 6, dimension 1830: positive, smallest eigenvalue > 9.766e-04 (numerically -1.96422)
+[  69] c lowest A L^2, polynomials of degree 4, block 7, dimension 1830: positive, smallest eigenvalue > 9.766e-04 (numerically -1.75110)
+[  70] c lowest A L^2, polynomials of degree 3, block 0, dimension 738: positive, smallest eigenvalue > 9.766e-04 (numerically -1.49060)
+[  70] c lowest A L^2, polynomials of degree 3, block 1, dimension 738: positive, smallest eigenvalue > 9.766e-04 (numerically -1.46665)
+[  71] c lowest A L^2, polynomials of degree 3, block 2, dimension 738: positive, smallest eigenvalue > 9.766e-04 (numerically -1.49060)
+[  72] c lowest A L^2, polynomials of degree 3, block 3, dimension 738: positive, smallest eigenvalue > 9.766e-04 (numerically -1.46665)
+[  72] c lowest A L^2, polynomials of degree 3, block 4, dimension 714: positive, smallest eigenvalue > 9.766e-04 (numerically -1.21438)
+[  73] c lowest A L^2, polynomials of degree 3, block 5, dimension 738: positive, smallest eigenvalue > 9.766e-04 (numerically -1.49060)
+[  74] c lowest A L^2, polynomials of degree 3, block 6, dimension 738: positive, smallest eigenvalue > 9.766e-04 (numerically -1.46665)
+[  74] c lowest A L^2, polynomials of degree 3, block 7, dimension 738: positive, smallest eigenvalue > 9.766e-04 (numerically -1.49060)
+[  74] c A L^2 + 9/4 > 9.766e-04 at every level (0..4 directly, >= 5 by the lemma)
+RESULT OK c: A L^2 > -9/4 at every level (ball arithmetic, exact integer factorisations, 74 s)

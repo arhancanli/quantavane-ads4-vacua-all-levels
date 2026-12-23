@@ -1,0 +1,24 @@
+[0] constraints: linear 0.0 quadratic 0.0
+[1] G2 level 1 (want 0x154 1.5x128 5x108 6x56 9x42 12x2): 0x154 1.5x128 5x108 6x56 9x42 12x2
+[2] c V -5.878172440065369 level 0, first term [-1.96422 -1.96422 -1.96422]
+[2] after reordering: |antisymmetric part| 52.193, r - G x 1 = 6.6e-15, n antisymmetric up to 0.0e+00
+[2] reordering identity on a random element of level space P_3 66956.4678308681 66956.46783086812
+[51] lemma at l0 = 5 best (margin,t,f,s) (1.2076028286996758, 1.2000000000000002, -0.06, 0.11713821576277003)
+[51] smallest eigenvalue of the lemma matrix 0.002390575831892412
+[54] P_4 block 0 dimension 1890 lowest eigenvalue -1.751105
+[57] P_4 block 1 dimension 1830 lowest eigenvalue -1.964222
+[60] P_4 block 2 dimension 1830 lowest eigenvalue -1.751105
+[63] P_4 block 3 dimension 1830 lowest eigenvalue -1.964222
+[66] P_4 block 4 dimension 1830 lowest eigenvalue -1.964222
+[69] P_4 block 5 dimension 1830 lowest eigenvalue -1.751105
+[72] P_4 block 6 dimension 1830 lowest eigenvalue -1.964222
+[75] P_4 block 7 dimension 1830 lowest eigenvalue -1.751105
+[77] P_3 block 0 dimension 738 lowest eigenvalue -1.490596
+[80] P_3 block 1 dimension 738 lowest eigenvalue -1.466651
+[83] P_3 block 2 dimension 738 lowest eigenvalue -1.490596
+[85] P_3 block 3 dimension 738 lowest eigenvalue -1.466651
+[88] P_3 block 4 dimension 714 lowest eigenvalue -1.214377
+[91] P_3 block 5 dimension 738 lowest eigenvalue -1.490596
+[94] P_3 block 6 dimension 738 lowest eigenvalue -1.466651
+[97] P_3 block 7 dimension 738 lowest eigenvalue -1.490596
+RESULT 2 c lowest eigenvalue on levels 0..4: -1.964222; all levels stable

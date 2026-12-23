@@ -1,0 +1,34 @@
+name: Ball arithmetic
+on:
+  push:
+    paths: ['programs/ball/**', '.github/workflows/ball.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# Main certificate, one job for each vacuum. The job so7 is the control: a vacuum with a known tachyon, which the program must refuse.
+jobs:
+  ball:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        key: [so7, G2, a, b, c, d, e, f]
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs/ball
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy==2.5.5 python-flint==0.9.0
+      - run: echo "e3068be466db55bee61a9d035dd42971a27c65677eda01e5ab34991632c8d846  ball.py" | sha256sum -c -
+      - run: python3 ball.py ${{ matrix.key }} 2>&1 | tee out_ball_${{ matrix.key }}.txt
+      - run: test "$(grep -c '^RESULT' out_ball_${{ matrix.key }}.txt)" -eq 1 && grep -q '^RESULT OK' out_ball_${{ matrix.key }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ball-${{ matrix.key }}
+          path: programs/ball/out_ball_*.txt

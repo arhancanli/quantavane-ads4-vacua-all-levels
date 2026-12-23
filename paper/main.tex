@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,booktabs}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\HH}{\mathcal H}\newcommand{\PP}{\mathcal P}\newcommand{\M}{\mathcal M}
+\newcommand{\SO}{\mathrm{SO}}\newcommand{\SU}{\mathrm{SU}}\newcommand{\U}{\mathrm{U}}\newcommand{\SL}{\mathrm{SL}}\newcommand{\ISO}{\mathrm{ISO}}
+\newcommand{\Es}{\mathrm{E}_{7(7)}}\newcommand{\Hess}{\operatorname{Hess}}\newcommand{\tr}{\operatorname{Tr}}\newcommand{\pp}{\mathfrak p}
+\newcommand{\Pin}{\Pi_0}\newcommand{\one}{\mathbf 1}\newcommand{\lz}{\ell_0}\newcommand{\cT}{\mathcal T}
+\emergencystretch=1.5em
+\title{Six non-supersymmetric AdS$_4$ vacua of massive type IIA supergravity are perturbatively stable at every Kaluza--Klein level}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Massive type IIA supergravity has AdS$_4$ vacua without supersymmetry on deformed six-spheres. In 2020 Guarino, Malek and Samtleben considered seven of them that are stable within four-dimensional maximal supergravity. For the vacuum with $\mathrm G_2$ symmetry they proved with a closed formula that no Kaluza--Klein mode violates the Breitenlohner--Freedman bound. For the other six they computed the levels $0$ to $4$ numerically and expected the same at higher levels. We prove this: given the Kaluza--Klein mass formula of Malek and Samtleben, every scalar mode at every level of these six vacua satisfies $m^2L^2>-\frac94$. The masses at all levels are bounded by one matrix of differential operators on the sphere. A lemma reduces all high levels to the positivity of a single $1540\times1540$ matrix. The few remaining levels are finite matrices. The proof is computer-assisted: the positivity statements are verified with ball arithmetic and exact integer matrices, and once more in double precision with error bounds. The result concerns linear perturbations of the two-derivative theory only. It says nothing about decay through bubbles or branes, and it does not contradict the conjecture that non-supersymmetric AdS vacua are unstable in string theory. The paper has not been peer reviewed.
+\end{abstract}
+
+\section{The question and the result}
+A scalar field in AdS$_4$ with radius $L$ may have a negative mass squared. It is stable as long as $m^2L^2\ge-\frac94$, the bound of Breitenlohner and Freedman \cite{BF}. For a vacuum of ten-dimensional supergravity of the form AdS$_4\times S^6$ this has to be asked for infinitely many fields, the Kaluza--Klein modes. They are ordered by a level $\ell=0,1,2,\dots$, and level $0$ contains the fields of a four-dimensional supergravity. Stability at level $0$ does not decide the question: the vacuum of the $\SO(8)$ theory with $\SO(3)\times\SO(3)$ symmetry has $70$ stable scalars at level $0$ and tachyons at higher levels \cite{MNS}.
+
+Massive type IIA supergravity \cite{Romans} has a consistent truncation on $S^6$ to the maximal four-dimensional theory with gauge group $\ISO(7)$ \cite{GJV,GV}. Guarino, Malek and Samtleben \cite{GMS} studied the seven known non-supersymmetric vacua in a sector with seven complex scalars at which all $70$ scalars of level $0$ respect the bound. One has the symmetry $\mathrm G_2$. The other six are listed in Table~I of \cite{GMS} with the letters (a) to (f). Their symmetries are $\SU(3)$ for (a) and (b), $\SO(4)$ for (c), $\U(1)\times\SO(3)$ for (d) and (e), and $\SO(3)$ for (f).
+
+\begin{theorem}\label{main} Assume the Kaluza--Klein mass formula of Malek and Samtleben in the form stated in Section~\ref{cited}. Then at each of the six vacua (a) to (f) of \cite[Table I]{GMS} every scalar mode of the linearised ten-dimensional theory, at every Kaluza--Klein level, satisfies
+\[m^2L^2>-\tfrac94 .\]
+\end{theorem}
+By the same formulas the masses squared of the gravitons and of the vectors are eigenvalues of $-T_AT_A$ and of $\Pi\Pi^T$, which are not negative. So there is no unstable bosonic mode at any level. The proof is computer-assisted; Section~\ref{cert} says which statements are checked by the programs and what the programs take as input.
+
+\subsection{What was known}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item For the vacuum with $\mathrm G_2$ symmetry the whole spectrum is known by the closed formula (18) of \cite{GMS}, and stability at every level is proved there. For the vacua (a) to (f) the authors computed the levels $0$ to $4$ numerically, found all masses above the bound and the lowest mass increasing with the level, ``thus suggesting that the full spectra will also be stable''.
+\item Bagshaw and Dibitetto \cite{BD} study the $\SU(3)$-invariant sector. Their Table~3 lists the two $\SU(3)$ vacua, which are (a) and (b), as stable on the whole Kaluza--Klein tower, with reference to \cite{GMS}. For these two vacua the result of \cite{GMS} is the numerical one just described. Their positivity argument, like the one in \cite{Dib} for $\mathrm G_2$, concerns the invariant sector of the four-dimensional theory.
+\item We searched for an earlier proof on 23 and 24 December 2026 and have not found one. We looked at all papers that INSPIRE lists as citing \cite{GMS,BFGP,MS,MNS}, at the papers since 2020 of the authors of these works and of others who compute such spectra, at the arXiv listings of the last days, and at Zenodo, HAL, DataCite and \url{hexagonmath.org} by the words of the statement. We did not search Google Scholar or journals outside INSPIRE.
+\end{itemize}
+
+\subsection{What the result means, and what it does not say}
+A small disturbance of any of these six backgrounds, in any of the infinitely many bosonic modes, does not grow exponentially, as far as the linearised equations of two-derivative massive IIA supergravity decide it. (For $-\frac94<m^2L^2<-\frac54$ two boundary conditions are possible; we mean the usual one with the faster fall-off.) This is a necessary condition for a stable vacuum, not a sufficient one.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Decay by tunnelling is not covered.} For the $\mathrm G_2$ vacuum of the same theory Bomans, Cassani, Dibitetto and Petri \cite{BCDP} argue, on the basis of numerical solutions with smeared D2-branes, that a bubble provides a decay channel. We know of no such work on the six vacua.
+\item \emph{The conjecture of Ooguri and Vafa \cite{OV}} that every non-supersymmetric AdS vacuum supported by flux is unstable in a consistent theory of quantum gravity is neither confirmed nor contradicted. The theorem only says that such an instability cannot be a tachyon in the linearised Kaluza--Klein spectrum.
+\item \emph{Branes.} No brane-jet instability was found in \cite{GTV}; for the six vacua \cite{GMS} describes that search as partial.
+\item \emph{Corrections.} Higher-derivative terms and string corrections are not included.
+\item \emph{Other vacua.} Two more vacua without supersymmetry at which all $70$ scalars respect the bound, P23715872 and P355983403, were found by Bobev, Fischbacher, Gautason and Pilch \cite{BFGP}. They are not covered here.
+\end{itemize}
+
+\section{One operator for all levels}
+\subsection{Conventions}\label{conv}
+$\Es$ acts on $\R^{56}$. The index $M$ runs over the $28$ pairs $[ij]$, $1\le i<j\le8$, and over the $28$ dual pairs; every pair is counted once. The components $X_{MN}{}^P$ of the embedding tensor of the $\ISO(7)$ theory are given in \cite[(9)]{GMS}. We set the gauge coupling and the magnetic parameter to $g=c=1$, because other non-zero values only rescale all masses and $1/L$. Let $\pp$ be the space of the symmetric matrices in $\mathfrak e_{7(7)}$, and $P_1,\dots,P_{70}$ a basis of it with $\tr P_IP_J=\delta_{IJ}$. A point of the scalar manifold is represented by $S\in\Es$, and
+\begin{equation}\label{dress}X_{AB}{}^C=(S^{-1})_A{}^M(S^{-1})_B{}^NX_{MN}{}^PS_P{}^C,\qquad V=\tfrac1{672}\big(X_{AB}{}^CX_{AB}{}^C+7X_{AB}{}^CX_{AC}{}^B\big).\end{equation}
+A vacuum is a critical point of $V$ with $V<0$, and $L^2=-3/(2V)$ in these units. Only the product $m^2L^2$ matters. The factor $\frac32$ is fixed by the graviton masses $n(n+6)/4$ at the round $S^7$, where $V=-6$, and it gives $\frac12\ell(\ell+5)$ at the $\mathrm G_2$ vacuum as it should. The number printed as $L^2$ in \cite[Table I]{GMS} is $-3/V$ in our units.
+
+Let $\HH_\ell$ be the space of harmonic polynomials of degree $\ell$ in $y_1,\dots,y_7$, restricted to $S^6$. The $21$ rotations $T_{ab}=y_a\partial_b-y_b\partial_a$, $a<b$, act on it as real antisymmetric operators. We also write $T_1,\dots,T_{21}$ for them. Put $T_M=T_{ab}$ for $M=[ab]$ with $a<b\le7$, $T_M=0$ for the other $35$ values of $M$, and $T_A=(S^{-1})_A{}^MT_M$. Then, as one reads off from \cite[(9)]{GMS},
+\begin{equation}\label{comm}[T_A,T_B]=-X_{AB}{}^CT_C .\end{equation}
+The matrices $\cT_A$ in \cite{MS} satisfy $[\cT_A,\cT_B]=X_{[AB]}{}^C\cT_C$, so that $T_A=-\cT_A$.
+
+\subsection{The input from the literature}\label{cited}
+A scalar fluctuation at level $\ell$ is an element $u=(u_I)$ of $\R^{70}\otimes\HH_\ell$. We write $j_{AB}=\sum_I(P_I)_{AB}\,u_I$, and $\langle\cdot,\cdot\rangle$ for the scalar product of functions.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item[(I1)] The fluctuations of all bosonic fields of the ten-dimensional theory are products of the modes of level $0$ with the harmonics $\HH_\ell$ of the \emph{round} sphere, whatever the metric at the vacuum is. The levels do not mix. The mass form of the scalars is \cite[(4.40)]{MS}
+\begin{align}
+\M(u)={}&\big(X_{AE}{}^FX_{BF}{}^E+\tfrac17(X_{AE}{}^FX_{BE}{}^F+X_{EA}{}^FX_{EB}{}^F+X_{EF}{}^AX_{EF}{}^B)\big)\langle j_{AD},j_{BD}\rangle\notag\\
+&+\tfrac27\big(X_{AC}{}^EX_{BD}{}^E-X_{AE}{}^CX_{BE}{}^D-X_{EA}{}^CX_{EB}{}^D\big)\langle j_{AB},j_{CD}\rangle\label{MS}\\
+&-4X_{AC}{}^D\langle j_{AB},T_Bj_{CD}\rangle-4X_{CA}{}^B\langle j_{AD},T_Cj_{BD}\rangle\notag\\
+&+24\langle j_{AD},T_BT_Aj_{BD}\rangle-\langle j_{AB},T_CT_Cj_{AB}\rangle.\notag
+\end{align}
+\item[(I2)] Some of these fields are Goldstone modes, which are absorbed by the massive vectors and gravitons. The physical scalars are the fields with $\Pi u=0$, where, by \cite[(7)]{GMS},
+\begin{equation}\label{Pi}(\Pi u)_A=X_{AC}{}^D(P_I)_{CD}\,u_I-12\,(P_I)_{AD}\,T_Du_I ,\end{equation}
+and their masses squared are the eigenvalues of the form $\M$ on this subspace.
+\end{enumerate}
+The factors $\frac17$ and $12$ are the constants $\gamma_7$ and $\alpha_7$ of \cite{MS}. Like \cite{GMS}, we use (I1) and (I2) for the massive theory; the Romans mass enters through the parameter $c$ in $X$.
+
+\subsection{The operator}
+Let $\Hess V$ be the matrix of the quadratic form $\frac{d^2}{d\varepsilon^2}V(Se^{\varepsilon p})|_{\varepsilon=0}$ for $p=\sum u_IP_I$.
+\begin{lemma}\label{hess} The first two lines of \eqref{MS} are $24\langle u,\Hess V\,u\rangle$.\end{lemma}
+\begin{proof} Under $S\to Se^{\varepsilon p}$ the tensor $X=(X_{AB}{}^C)$ becomes $e^{\varepsilon D}X$ with $D=-p_1-p_2+p_3$, where $p_k$ acts on the $k$-th index and $p_1,p_2,p_3$ commute. $D$ is symmetric, so the second derivative of $|X|^2$ is $4\langle X,D^2X\rangle$ with $D^2=p_1^2+p_2^2+p_3^2+2p_1p_2-2p_1p_3-2p_2p_3$. After multiplication by $24/672$ this gives exactly the terms with $\frac17$ and $\frac27$. The other part of $V$ is $\frac7{672}\tr(X_AX_A)$ for the matrices $X_A=(X_{AB}{}^C)$. The factors $e^{\varepsilon p}$ on the last two indices cancel in the trace. What remains is $(e^{-2\varepsilon p})_{AB}\tr(X_AX_B)$ with second derivative $4(p^2)_{AB}\tr(X_AX_B)$, and $24\cdot7\cdot4/672=1$.\end{proof}
+
+\begin{proposition}\label{op} For every $u\in\R^{70}\otimes\HH_\ell$ one has $L^2\big(\M(u)+\tfrac16|\Pi u|^2\big)=\langle u,Au\rangle$ with
+\begin{equation}\label{A}A=M_0-G^{ij}T_iT_j+N^iT_i ,\end{equation}
+where $i,j=1,\dots,21$ label the rotations and, with $(\Pin)_{AI}=X_{AC}{}^D(P_I)_{CD}$,
+\begin{gather*}
+M_0=L^2\big(24\Hess V+\tfrac16\Pin^T\Pin\big),\qquad G^{ij}=L^2\,(S^{-1})_C{}^i(S^{-1})_C{}^j,\\
+N^i_{IJ}=-2L^2\,(S^{-1})_C{}^i\,\big(X_{CA}{}^B-6X_{AB}{}^C\big)\,[P_I,P_J]_{AB}.
+\end{gather*}
+$M_0$ and $G$ are symmetric and each $N^i$ is antisymmetric. If $A+\frac94$ is positive on $\R^{70}\otimes\HH_\ell$, then every physical scalar at level $\ell$ satisfies $m^2L^2>-\frac94$.\end{proposition}
+\begin{proof} By \eqref{Pi}, and since the $T_D$ are antisymmetric,
+\[\tfrac16|\Pi u|^2=\tfrac16|\Pin u|^2+4X_{AC}{}^D\langle j_{AB},T_Bj_{CD}\rangle-24\langle j_{AD},T_AT_Bj_{BD}\rangle .\]
+The second term cancels the first term in the third line of \eqref{MS}. The third term and the first term in the fourth line of \eqref{MS} add up to $24\langle j_{AD},[T_B,T_A]j_{BD}\rangle=24X_{AB}{}^C\langle j_{AD},T_Cj_{BD}\rangle$ by \eqref{comm}. With Lemma~\ref{hess} the sum is
+\[\langle u,(24\Hess V+\tfrac16\Pin^T\Pin-T_CT_C)u\rangle+(-4X_{CA}{}^B+24X_{AB}{}^C)(P_IP_J)_{AB}\langle u_I,T_Cu_J\rangle .\]
+Since $T_C$ is antisymmetric, only the part of $(P_IP_J)_{AB}$ that is antisymmetric in $I,J$ contributes, which is $\frac12[P_I,P_J]_{AB}$. This is \eqref{A}. For physical $u$ we have $\Pi u=0$, so $L^2\M(u)=\langle u,Au\rangle>-\frac94|u|^2$ for $u\ne0$, and $\HH_\ell$ has finite dimension.\end{proof}
+So nothing has to be known about the Goldstone modes. The condition is sufficient; we do not claim that it is necessary.
+
+\begin{remark}[on the coefficient $-6$] The letter \cite{GMS} gives a similar compact form in its equations (6) and (7). The tensor of the linear term is printed there with the combination $X_{CA}{}^B+12X_{AB}{}^C$. With the conventions printed there, as we understand them, we need $-6$ in place of $12$. We may have missed a convention, and we see no effect on the results of \cite{GMS}, since the operator above reproduces their closed formula (18) and the masses at level $0$. Three tests decide the coefficient without the derivation above.
+
+(i) \emph{Gauge invariance.} If $\Lambda=(\Lambda_A)$ satisfies $T_A\Lambda_A=0$, then $u=\Pi^T\Lambda$ is a Goldstone mode of a massive vector, and $\M$ must annihilate it \cite[Section 4]{MS}. We replaced the linear term by $(aX_{CA}{}^B+bX_{AB}{}^C)(P_IP_J)_{AB}T_C$ with free $a$ and $b$ and solved this condition by least squares for random $\Lambda$, at all six vacua and at the levels $1$ and $2$. The result is always $a=-4.000000$, $b=24.000000$ with a relative residual below $3\cdot10^{-15}$. The ratio $-6$ does not depend on the sign of $T$, on the weight of an antisymmetrisation, or on whether pairs are counted once or twice.
+
+(ii) \emph{The round $S^7$.} At the $\SO(8)$ point one has $\Pin=0$, and \eqref{A} becomes $-2+\frac14n(n+6)+(\frac a2+\frac b4)\frac{\mathcal S}4$ with $\mathcal S=\frac12(C_{70}+C_n-C)$ for the quadratic Casimir operators $C_{70}=16$ and $C_n=n(n+6)$ of the two factors and $C$ of the product. The known spectrum \cite{DNP}, $m^2L^2=\Delta(\Delta-3)$ with $\Delta=\frac n2+1,\dots,\frac n2+5$, needs $\frac a2+\frac b4=4$ at every level $n$.
+
+(iii) \emph{The $N=1$ vacuum with $\mathrm G_2$ symmetry on $S^6$.} Its spectrum is known \cite{Var,CV}. The operator gives all $294$ and $1134$ physical masses of the levels $1$ and $2$ with the right multiplicities; the largest deviation is $8\cdot10^{-14}$.
+\end{remark}
+
+\section{All high levels at once}
+On $\HH_\ell$ the operators $T_i$ satisfy three identities. First, $-\sum_iT_i^2=\ell(\ell+5)$. Second, $T_{[ab}T_{cd]}=0$, because $y_{[a}\partial_b\,y_c\partial_{d]}=y_{[a}y_c\partial_b\partial_{d]}+y_{[a}\delta_{bc}\partial_{d]}=0$. Third, $[T_i,T_j]=c_{ij}{}^kT_k$ with the structure constants of $\mathfrak{so}(7)$. These are $0$ or $\pm1$, antisymmetric in $i,j$, and
+\begin{equation}\label{ten}\textstyle\sum_{i,j}c_{ij}{}^kc_{ij}{}^l=10\,\delta^{kl},\end{equation}
+since $T_{ab}=[T_{ac},T_{cb}]$ for five values of $c$ and two orders.
+
+A $4$-form $\omega_{abcd}$ on $\R^7$ defines a symmetric $21\times21$ matrix $w$ with the entries $w^{(ab)(cd)}=\omega_{abcd}$. By the second identity $w^{ij}T_iT_j=0$. For such a $w$, real numbers $\varphi$ and $s$, and an integer $\lz\ge1$ let $Q=Q(w,\varphi,s,\lz)$ be the symmetric matrix of size $70+21\cdot70=1540$
+\begin{equation}\label{Q}Q=\begin{pmatrix}M_0+\frac94+s\,\lz(\lz+5)&\frac{1+5\varphi}2\,(N^1,\dots,N^{21})\\[2pt]\frac{1+5\varphi}2\,(N^1,\dots,N^{21})^T&K-s\end{pmatrix},\qquad K^{ij}=(G^{ij}+w^{ij})\one_{70}+\varphi\,c_{ij}{}^kN^k .\end{equation}
+Here $K$ is written as a $21\times21$ matrix of $70\times70$ blocks. It is symmetric because $c_{ij}{}^k$ and $N^k$ are both antisymmetric.
+
+\begin{lemma}\label{high} If $s\ge0$ and $Q(w,\varphi,s,\lz)$ is positive definite, then $A+\frac94$ is positive on $\R^{70}\otimes\HH_\ell$ for every $\ell\ge\lz$.\end{lemma}
+\begin{proof} Let $0\ne u\in\R^{70}\otimes\HH_\ell$, and let $v=(T_1u,\dots,T_{21}u)$. The matrices $N^k$ act on $\R^{70}$ and commute with the $T_i$. Since the $T_i$ are antisymmetric,
+\begin{align*}
+\langle(u,v),Q(u,v)\rangle={}&\langle u,(M_0+\tfrac94+s\lz(\lz+5))u\rangle+(1+5\varphi)\langle u,N^kT_ku\rangle\\
+&-G^{ij}\langle u,T_iT_ju\rangle-\langle u,w^{ij}T_iT_ju\rangle-\varphi\,c_{ij}{}^k\langle u,N^kT_iT_ju\rangle-s\textstyle\sum_i|T_iu|^2 .
+\end{align*}
+The term with $w$ is zero. By antisymmetry in $i,j$ and by \eqref{ten},
+\[\varphi\,c_{ij}{}^k\langle u,N^kT_iT_ju\rangle=\tfrac\varphi2\,c_{ij}{}^kc_{ij}{}^l\langle u,N^kT_lu\rangle=5\varphi\,\langle u,N^kT_ku\rangle .\]
+Finally $\sum_i|T_iu|^2=\ell(\ell+5)|u|^2$. Together
+\begin{equation}\label{gap}\langle u,(A+\tfrac94)u\rangle=\langle(u,v),Q(u,v)\rangle+s\big(\ell(\ell+5)-\lz(\lz+5)\big)|u|^2 ,\end{equation}
+and for $\ell\ge\lz$ the right-hand side is positive.\end{proof}
+The idea is to treat the derivatives $T_iu$ as independent unknowns. This loses information, and $w$ and $\varphi$ put a part of it back. For $\varphi=-\frac15$ the linear term disappears completely and is moved into $K$; the best values lie between $-\frac15$ and $0$. By \eqref{gap} the lower bound for the masses also grows like $s\,\ell(\ell+5)$, so that the masses do not accumulate at the bound.
+
+\section{The low levels}
+Let $\PP_n$ be the space of all homogeneous polynomials of degree $n$ in seven variables with the scalar product in which the monomials $y^\alpha/\sqrt{\alpha!}$ are orthonormal. With $y_a$ and $\partial_a$ as raising and lowering operators, $T_{ab}=y_a\partial_b-y_b\partial_a$ has the matrix elements $\pm\sqrt{\alpha_b(\alpha_a+1)}$ and is antisymmetric.
+\begin{lemma}\label{low} If $A+\frac94$ is positive on $\R^{70}\otimes\PP_n$ and on $\R^{70}\otimes\PP_{n-1}$, then it is positive on $\R^{70}\otimes\HH_\ell$ for all $\ell\le n$.\end{lemma}
+\begin{proof} $\PP_n$ is the orthogonal sum of the spaces $r^{2k}\HH_{n-2k}$. The $T_i$ commute with $r^2$, so $A$ acts on $r^{2k}\HH_{n-2k}$ as on $\HH_{n-2k}$, and on $\HH_\ell$ the two scalar products are proportional.\end{proof}
+The dimension of $\R^{70}\otimes\PP_n$ is $70\binom{n+6}6$, that is $70$, $490$, $1960$, $5880$, $14700$ for $n=0,\dots,4$.
+
+\section{The exact critical point}
+\subsection{Three sign changes}\label{signs}
+Consider the diagonal matrices in $\SL(8)\subset\Es$ that change the signs of the coordinates $\{4,5,6,7\}$, $\{2,3,6,7\}$ and $\{2,4,6,8\}$ \cite[Appendix]{GMS}. Each has determinant $1$. They leave $X_{MN}{}^P$ invariant, because in each component of \cite[(9)]{GMS} every one of the eight indices occurs an even number of times. They act on functions by $y_a\to\pm y_a$. Hence $V$ is invariant under them. The subspace $\pp_0\subset\pp$ of invariant directions has dimension $14$, and the six vacua lie in the corresponding sector of seven complex scalars. If $S$ is a point of the sector, the linear form $p\mapsto dV_S(p)$ is invariant, so it vanishes on the other $56$ directions. Therefore a point that is critical within the sector is critical, which is Palais' principle \cite{Palais}. For the same reason $A$ and $Q$ commute with the sign changes, and all matrices below split into eight blocks.
+
+\subsection{Existence and distance}
+Let $S$ be a numerical point of the sector, $Y$ its tensor \eqref{dress}, and $f(x)=V(Se^x)$ for $x\in\pp_0$. Norms of matrices and tensors without an index are Euclidean (Frobenius) norms.
+\begin{lemma}\label{NK} The second and third derivatives of $f$ in unit directions are at most $\frac{36}{84}|Y|^2e^{6|x|}$ and $\frac{216}{84}|Y|^2e^{6|x|}$. Let $\beta\ge\|f''(0)^{-1}\|$, $\eta\ge|f''(0)^{-1}f'(0)|$ and $\kappa=\frac{216}{84}|Y|^2e^{12\eta}$. If $\beta\kappa\eta\le\frac12$, then there is a critical point $S_*=Se^x$ of $V$ with $x\in\pp_0$ and $|x|\le2\eta$.\end{lemma}
+\begin{proof} $V=\langle Y,qY\rangle$ with $\|q\|\le\frac8{672}=\frac1{84}$, and $f(x)=\langle e^{D}Y,q\,e^{D}Y\rangle$ with $D=D(x)$ linear in $x$ and $\|D\|\le3|x|$. In a unit direction the $k$-th derivative of $e^{D}$ has norm at most $3^ke^{3|x|}$, and the Leibniz rule gives $(3+3)^2$ and $(3+3)^3$. The second part is the theorem of Newton and Kantorovich \cite{Ortega} on the ball of radius $2\eta$, together with Section~\ref{signs}.\end{proof}
+
+\begin{lemma}\label{err} Let $\rho\ge|x|$, and let $M_0/L^2$, $G/L^2$, $N^i/L^2$ be computed at $S$ and at $S_*=Se^x$. The operator norms of the differences are at most
+\[\big(\tfrac{24\cdot36}{84}+\tfrac16\big)|Y|^2(e^{6\rho}-1),\qquad |S^{-1}|^2(e^{2\rho}-1),\qquad 28\,|S^{-1}||Y|(e^{4\rho}-1),\]
+and $|V(S_*)-V(S)|\le\frac1{84}|Y|^2(e^{6\rho}-1)$. These bounds are combined with the change of $L^2=-3/(2V)$. If $M_0$, $G$ and each $N^i$ are changed by at most $\delta_M$, $\delta_G$, $\delta_N$, then $Q$ changes by at most $\delta_M+\delta_G+21\delta_N(|1+5\varphi|+|\varphi|)$ and $A$ on $\PP_n$ by at most $\delta_M+21n^2\delta_G+21n\,\delta_N$.\end{lemma}
+\begin{proof} $\Hess V$, $\Pin^T\Pin$ and $V$ are bilinear in $Y$ with norms at most $\frac{36}{84}$, $1$ and $\frac1{84}$. $G/L^2$ is bilinear in $S^{-1}$. $N^i/L^2$ is linear in $S^{-1}$ and in $Y$ with norm at most $4+24=28$, since $|\frac12[p,p']|\le|p||p'|$. At $S_*$ the tensor is $e^DY$ with $\|D\|\le3\rho$, and $S_*^{-1}=e^{-x}S^{-1}$. This gives the exponents $6$, $2$ and $4$. For the last sentence note that $\|(c_{ij}{}^k)_{ij}\|\le1$ for each $k$, that $\|T_i\|\le n$ on $\PP_n$, and that $\sum_i|T_iu|^2\le n(n+5)|u|^2\le21n^2|u|^2$ for $n\ge1$.\end{proof}
+
+\section{The certificate}\label{cert}
+For each vacuum we choose an integer $\lz$, a $4$-form $w$ and numbers $\varphi$ and $s\ge0$. We take $w=-t\,G_{[4]}$ with a number $t$, where $G_{[4]}$ is the totally antisymmetric part of $G^{(ab)(cd)}$. The choice needs no justification. What has to be shown for the exact vacuum is a finite list of positivity statements:
+\begin{equation}\label{list}Q(w,\varphi,s,\lz)>0,\qquad A+\tfrac94>0\ \text{ on }\ \R^{70}\otimes\PP_{\lz-1}\ \text{ and on }\ \R^{70}\otimes\PP_{\lz-2}.\end{equation}
+By Lemma~\ref{high}, Lemma~\ref{low} and Proposition~\ref{op} this proves Theorem~\ref{main}. The matrix $Q$ splits into one block of size $182$ and seven of size $194$, and the other two matrices into eight blocks each, of size at most $1890$. So there are $24$ blocks for each vacuum. Table~\ref{tab} has the parameters.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}clccccccc@{}}\toprule
+&symmetry&name in \cite{BFGP}&$V$&$\lz$&$t$&$\varphi$&$s$&$|x|\le$\\\midrule
+(a)&$\SU(3)$&P23413628&$-23.413628$&2&0.82&$-0.1127$&0.0841&$4\cdot10^{-56}$\\
+(b)&$\SU(3)$&P23456778&$-23.456779$&2&1.20&$-0.1087$&0.0744&$8\cdot10^{-56}$\\
+(c)&$\SO(4)$&P23512689&$-23.512690$&5&1.15&$-0.0623$&0.1176&$3\cdot10^{-56}$\\
+(d)&$\U(1)\times\SO(3)$&P23456052&$-23.456053$&3&1.27&$-0.0933$&0.0836&$2\cdot10^{-55}$\\
+(e)&$\U(1)\times\SO(3)$&P23458779&$-23.458780$&3&1.20&$-0.0823$&0.1273&$1\cdot10^{-55}$\\
+(f)&$\SO(3)$&P23456098&$-23.456098$&3&1.23&$-0.0893$&0.0946&$2\cdot10^{-55}$\\\bottomrule
+\end{tabular}
+\caption{The six vacua. $V$ is given in the units of \cite{BFGP}, which is four times \eqref{dress}. The levels below $\lz$ are treated with Lemma~\ref{low}, all others with Lemma~\ref{high}. The parameters are rounded here; the file \texttt{input.json} has the numbers that are used. The last column bounds the distance between the exact vacuum and the point used in the main program. The symmetry of (c) is written $\SO(3)\times\SO(3)$ in \cite{BFGP}.}\label{tab}
+\end{table}
+
+\begin{theorem}[computer-assisted]\label{comp} For each of the vacua (a) to (f), with the parameters of Table~\ref{tab}, the three statements \eqref{list} hold.\end{theorem}
+
+\subsection{The main program}
+\texttt{ball.py} verifies Theorem~\ref{comp} as follows.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item All real numbers are balls: intervals with a midpoint of $200$ bits and a rigorous error radius, from the library Arb \cite{Arb} through python-flint. From the printed digits of \cite[Table I]{GMS} a point of the sector is refined by Newton's method. The quality of this point is not assumed; the condition of Lemma~\ref{NK} is checked with balls. The gradient there is below $10^{-57}$ and $\beta\kappa\eta$ below $10^{-48}$.
+\item $M_0$, $G$, $N$ and the entries of the $24$ blocks are computed with balls. The numbers $\varphi$, $s$ and the entries of $w$ are first rounded to multiples of $2^{-20}$, so that they are exact. The errors of Lemma~\ref{err} are added.
+\item Every block is rounded to an integer matrix $B$, the block being $2^{-40}B$ up to a checked error. A triangular integer matrix $\Theta$ is guessed in floating point such that $\Theta\Theta^T\approx2^{40}(B-2^{30})$. Then the integer matrix $R=2^{40}(B-2^{30})-\Theta\Theta^T$ is computed exactly, and its norm is bounded by the largest absolute row sum. Since
+\[2^{-40}B-2^{-10}=2^{-80}(\Theta\Theta^T+R)\quad\text{and}\quad\Theta\Theta^T\ge0,\]
+the smallest eigenvalue of the exact block is at least $2^{-10}-2^{-80}\|R\|-\text{(errors)}$. The program checks that this is positive.
+\end{enumerate}
+Step 3 is what we mean by an exact integer factorisation: floating point is used only to guess $\Theta$, and a bad guess can make the program fail but not make it accept a matrix that is not positive. All $144$ blocks were accepted on 24 December 2026. The lower bound is $9.7\cdot10^{-4}$ for every block. This number only reflects the shift $2^{-10}$ that we chose; it is not a physical margin.
+
+\emph{What the program takes as input.} It does not prove, and uses, Proposition~\ref{op} and Lemmas~\ref{high}, \ref{low}, \ref{NK} and \ref{err}. Through Proposition~\ref{op} it depends on the cited formulas (I1) and (I2). The matrices of $\mathfrak e_{7(7)}$ on $\R^{56}$ and the embedding tensor \cite[(9)]{GMS} are written into it as integers. For these it checks in integers the linear and the quadratic constraint, the commutators of the rotations and \eqref{ten}, relation \eqref{comm} for the rotations, the orthogonality of the $P_I$, and the invariance of $X$ under the three sign changes. It relies on the correctness of FLINT/Arb and of integer arithmetic in Python.
+
+\emph{Which vacua are these?} The theorem is proved for the critical points next to the points used by the program. That they are the vacua of \cite[Table I]{GMS} rests on the agreement of numbers. All $14$ coordinates agree with the four printed decimals, and $V$ and the $70$ masses at level $0$ (for the Goldstone modes, those of the vectors) agree with the digits printed in \cite{BFGP}. The largest difference is $0.52$ units of the last printed digit.
+
+\subsection{A second proof in double precision, and a check}
+\emph{Second proof.} \texttt{cert.py} was written separately, with its own matrices for the $56$ and its own error analysis. It works in double and extended precision and carries an error radius for every number. It decides positivity with a floating-point Cholesky factorisation and the criterion of Rump \cite{Rump}: if the factorisation of $B-10^{-3}$ runs to its end and $10^{-3}$ exceeds the sum of all error bounds, then $B$ is positive. Here the exact vacuum is within $8\cdot10^{-12}$ of the point used, and the sums of the error bounds lie between $9\cdot10^{-7}$ and $1.5\cdot10^{-4}$. All blocks of the six vacua were accepted. This is a proof of Theorem~\ref{comp} under the assumption of IEEE arithmetic, with matrix products and Cholesky factorisations computed by the classical algorithm in any order. It shares with the main program the formulas of this paper and the parameters.
+
+\emph{Check.} \texttt{second\_cert.py} evaluates \eqref{MS} and \eqref{Pi} term by term in double precision, with its own construction of the $56$ and without Proposition~\ref{op}, whose reordering of the terms $T_AT_B$ it performs numerically: afterwards the coefficient of $T_iT_j$ is $-G^{ij}\one$ up to $10^{-14}$ at every vacuum. It finds the same lowest eigenvalues at the levels below $\lz$ and a positive matrix $Q$ with its own parameters. It has no error bounds and is a check, not a proof.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}cccccc@{}}\toprule
+&$\ell=0$&$\ell=1$&$\ell=2$&$\ell=3$&$\ell=4$\\\midrule
+(a)&$-1.582$&$-0.733$&$0.985$&$3.397$&$6.475$\\
+(b)&$-1.707$&$-1.338$&$-0.182$&$1.764$&$4.500$\\
+(c)&$-1.964$&$-1.491$&$-0.733$&$0.645$&$2.646$\\
+(d)&$-1.714$&$-1.228$&$-0.271$&$1.438$&$3.788$\\
+(e)&$-1.707$&$-1.357$&$-0.235$&$1.579$&$4.101$\\
+(f)&$-1.717$&$-1.234$&$-0.273$&$1.418$&$3.753$\\\bottomrule
+\end{tabular}
+\caption{Lowest eigenvalue of $A$ (numerical values, not part of the proof); the bound is $-2.25$. At the levels $0$, $1$ and $2$ this is the lowest physical value of $m^2L^2$. For the levels $3$ and $4$ we have not separated the Goldstone modes, so there it is a lower bound for the physical masses.}\label{num}
+\end{table}
+
+\subsection{Tests at vacua with known spectra}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Control.} At the vacuum with $\SO(7)$ symmetry $27$ scalars of level $0$ have $m^2L^2=-\frac{12}5$, below the bound. All three programs refuse it.
+\item \emph{The $\mathrm G_2$ vacuum without supersymmetry.} All $490$ eigenvalues of $A$ at level $1$ agree with the closed formula (18) of \cite{GMS}, largest difference $4\cdot10^{-14}$. All three programs also find this vacuum stable at every level, as was proved in \cite{GMS}.
+\item \emph{The round $S^7$ and the $N=1$ vacuum with $\mathrm G_2$ symmetry.} See the remark in Section 2. In a fourth, separately written program all physical masses of the levels $1$ and $2$ come out with the right multiplicities: $336$ and $1470$ in the first case, $294$ and $1134$ in the second. The largest deviation is $8\cdot10^{-14}$.
+\item The same program evaluates \eqref{MS} on the kernel of $\Pi$ at the levels $1$ and $2$ of all six vacua. It finds the lowest masses of Table~\ref{num}, and it confirms identity \eqref{gap} on a random element.
+\end{itemize}
+
+\section{Programs}
+The programs and their outputs are in the repository
+\begin{center}\url{https://github.com/arhancanli/quantavane-ads4-vacua-all-levels},\end{center}
+\noindent in the folders \texttt{ball} (main certificate), \texttt{radii} (second proof), \texttt{check} (numerical check) and \texttt{tests} (known vacua) of \texttt{programs}. Workflows run all of them. The main program needs $14$ to $74$ seconds for a vacuum. For those who compare coordinates: with the labels as printed, we find that the entries $5$ and $7$ of (22), (23) and Table~I of \cite{GMS} have to be exchanged to match the superpotential (13) there. This only concerns the names of the coordinates.
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{BD} N.~Bagshaw, G.~Dibitetto, Non-SUSY DW's in ISO(7) gauged supergravity, arXiv:2512.24697.
+\bibitem{BFGP} N.~Bobev, T.~Fischbacher, F.~F.~Gautason, K.~Pilch, New AdS$_4$ vacua in dyonic ISO(7) gauged supergravity, JHEP 02 (2021) 215, arXiv:2011.08542.
+\bibitem{BCDP} P.~Bomans, D.~Cassani, G.~Dibitetto, N.~Petri, Bubble instability of mIIA on AdS$_4\times S^6$, SciPost Phys.\ 12 (2022) 099, arXiv:2110.08276.
+\bibitem{BF} P.~Breitenlohner, D.~Z.~Freedman, Stability in gauged extended supergravity, Annals Phys.\ 144 (1982) 249.
+\bibitem{CV} M.~Ces\`aro, O.~Varela, Kaluza--Klein fermion mass matrices from exceptional field theory and $N=1$ spectra, arXiv:2012.05249.
+\bibitem{Dib} G.~Dibitetto, Positive energy and non-SUSY flows in ISO(7) gauged supergravity, Universe 8 (2022) 293, arXiv:2110.08301.
+\bibitem{DNP} M.~J.~Duff, B.~E.~W.~Nilsson, C.~N.~Pope, Kaluza--Klein supergravity, Phys.\ Rept.\ 130 (1986) 1--142.
+\bibitem{GJV} A.~Guarino, D.~L.~Jafferis, O.~Varela, The string origin of dyonic $N=8$ supergravity and its simple Chern--Simons duals, Phys.\ Rev.\ Lett.\ 115 (2015) 091601, arXiv:1504.08009.
+\bibitem{GMS} A.~Guarino, E.~Malek, H.~Samtleben, Stable non-supersymmetric Anti-de Sitter vacua of massive IIA supergravity, Phys.\ Rev.\ Lett.\ 126 (2021) 061601, arXiv:2011.06600. Equation numbers refer to version 2 on the arXiv.
+\bibitem{GTV} A.~Guarino, J.~Tarr\'io, O.~Varela, Brane-jet stability of non-supersymmetric AdS vacua, JHEP 09 (2020) 110, arXiv:2005.07072.
+\bibitem{GV} A.~Guarino, O.~Varela, Consistent $N=8$ truncation of massive IIA on $S^6$, JHEP 12 (2015) 020, arXiv:1509.02526.
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292, arXiv:1611.02831.
+\bibitem{MNS} E.~Malek, H.~Nicolai, H.~Samtleben, Tachyonic Kaluza--Klein modes and the AdS swampland conjecture, JHEP 08 (2020) 159, arXiv:2005.07713.
+\bibitem{MS} E.~Malek, H.~Samtleben, Kaluza--Klein spectrometry from exceptional field theory, Phys.\ Rev.\ D 102 (2020) 106016, arXiv:2009.03347. Equation numbers refer to version 2 on the arXiv.
+\bibitem{OV} H.~Ooguri, C.~Vafa, Non-supersymmetric AdS and the swampland, Adv.\ Theor.\ Math.\ Phys.\ 21 (2017) 1787--1801, arXiv:1610.01533.
+\bibitem{Ortega} J.~M.~Ortega, The Newton--Kantorovich theorem, Amer.\ Math.\ Monthly 75 (1968) 658--660.
+\bibitem{Palais} R.~S.~Palais, The principle of symmetric criticality, Commun.\ Math.\ Phys.\ 69 (1979) 19--30.
+\bibitem{Romans} L.~J.~Romans, Massive $N=2a$ supergravity in ten dimensions, Phys.\ Lett.\ B 169 (1986) 374.
+\bibitem{Rump} S.~M.~Rump, Verification of positive definiteness, BIT 46 (2006) 433--452.
+\bibitem{Var} O.~Varela, Super-Chern--Simons spectra from exceptional field theory, arXiv:2010.09743.
+\end{thebibliography}
+\end{document}

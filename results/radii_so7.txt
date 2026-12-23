@@ -1,0 +1,27 @@
+[0] so7 sector dimension 14
+[0] |S Si - 1| <= 5.436983105070288e-16 norm S 7.893228539784852
+[0] V in -4.903726822544367907 -4.9037268225443615224
+[4] extended precision unit 5.421010862427522e-20 |gradient in the sector| <= 3.291720453899561e-15 |Y| 36.305947119753824
+[4] gauge directions 0 (expected 0) nonzero Hessian eigenvalues from 0.16345756075147874 to 0.8172878037573942 KANTOROVICH h = 3.3654984172367917e-10 radius 3.2129409056234773e-14
+[5] full gradient (70 directions) norm <= 1.6780380688426615e-12
+[8] L^2 = 0.305889796532692 operator norm errors: M0 3.5e-09 G 1.3e-11 N 2.6e-09
+[8] level 0, first term of (6): [-2.4 -2.4 -2.4 -2.4] ... [2.4 2.4 6. ]
+[8] lowest eigenvalue of Q (numerical) 0.00258971433112755 parameters t, phi, s 0.29999999999999993 -0.11271428571428573 0.1268959999545837
+[8] LEMMA l >= 2 certified (error bound 7.0e-08 < shift 1e-03)
+[8] P_1 block 0 dimension 62 NOT CERTIFIED (error bound 1.2e-07 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[9] P_1 block 1 dimension 62 NOT CERTIFIED (error bound 1.2e-07 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[9] P_1 block 2 dimension 62 NOT CERTIFIED (error bound 1.2e-07 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[9] P_1 block 3 dimension 62 NOT CERTIFIED (error bound 1.2e-07 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[9] P_1 block 4 dimension 56 NOT CERTIFIED (error bound 1.2e-07 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[9] P_1 block 5 dimension 62 NOT CERTIFIED (error bound 1.2e-07 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[9] P_1 block 6 dimension 62 NOT CERTIFIED (error bound 1.2e-07 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[9] P_1 block 7 dimension 62 NOT CERTIFIED (error bound 1.2e-07 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[9] P_0 block 0 dimension 14 NOT CERTIFIED (error bound 6.9e-09 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[9] P_0 block 1 dimension 8 NOT CERTIFIED (error bound 6.9e-09 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[10] P_0 block 2 dimension 8 NOT CERTIFIED (error bound 6.9e-09 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[10] P_0 block 3 dimension 8 NOT CERTIFIED (error bound 6.9e-09 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[10] P_0 block 4 dimension 8 NOT CERTIFIED (error bound 6.9e-09 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[10] P_0 block 5 dimension 8 NOT CERTIFIED (error bound 6.9e-09 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[10] P_0 block 6 dimension 8 NOT CERTIFIED (error bound 6.9e-09 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+[10] P_0 block 7 dimension 8 NOT CERTIFIED (error bound 6.9e-09 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -2.40000
+RESULT -4.9037268 so7 not certified

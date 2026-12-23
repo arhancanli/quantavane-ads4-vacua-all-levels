@@ -1,0 +1,27 @@
+[0] f sector dimension 14
+[0] |S Si - 1| <= 2.486884413335956e-15 norm S 9.722185514103527
+[0] V in -5.864024511746399639 -5.8640245117463621265
+[4] extended precision unit 5.421010862427522e-20 |gradient in the sector| <= 2.736372936203898e-14 |Y| 54.81642323855716
+[4] gauge directions 0 (expected 0) nonzero Hessian eigenvalues from 0.006440999275018466 to 1.0259511693389578 KANTOROVICH h = 4.051757214931211e-06 radius 6.686196693540035e-12
+[5] full gradient (70 directions) norm <= 6.2305820381747955e-12
+[8] L^2 = 0.25579702079950567 operator norm errors: M0 2.3e-06 G 6.3e-09 N 1.5e-06
+[8] level 0, first term of (6): [-1.71663 -1.71663 -1.71663 -1.71663] ... [4.26513 5.77263 6.29845]
+[8] lowest eigenvalue of Q (numerical) 0.0019312344630149877 parameters t, phi, s 1.2299999999999998 -0.08928571428571429 0.0946304911425874
+[8] LEMMA l >= 3 certified (error bound 4.5e-05 < shift 1e-03)
+[9] P_2 block 0 dimension 266 POSITIVE (error bound 1.3e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.64152
+[9] P_2 block 1 dimension 242 POSITIVE (error bound 1.3e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.71663
+[9] P_2 block 2 dimension 242 POSITIVE (error bound 1.3e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.64152
+[9] P_2 block 3 dimension 242 POSITIVE (error bound 1.3e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.71663
+[9] P_2 block 4 dimension 242 POSITIVE (error bound 1.3e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.71663
+[9] P_2 block 5 dimension 242 POSITIVE (error bound 1.3e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.57899
+[9] P_2 block 6 dimension 242 POSITIVE (error bound 1.3e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.71663
+[10] P_2 block 7 dimension 242 POSITIVE (error bound 1.3e-04 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.64152
+[10] P_1 block 0 dimension 62 POSITIVE (error bound 6.8e-05 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.23385
+[10] P_1 block 1 dimension 62 POSITIVE (error bound 6.8e-05 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.15423
+[10] P_1 block 2 dimension 62 POSITIVE (error bound 6.8e-05 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.23385
+[10] P_1 block 3 dimension 62 POSITIVE (error bound 6.8e-05 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.15423
+[10] P_1 block 4 dimension 56 POSITIVE (error bound 6.8e-05 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.05162
+[10] P_1 block 5 dimension 62 POSITIVE (error bound 6.8e-05 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.23385
+[10] P_1 block 6 dimension 62 POSITIVE (error bound 6.8e-05 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.15423
+[11] P_1 block 7 dimension 62 POSITIVE (error bound 6.8e-05 < shift 1e-03) lowest eigenvalue of A L^2 (numerical): -1.23385
+RESULT -5.8640245 f all levels stable: A L^2 > -9/4 at every level (0..2 by Cholesky, >= 3 by the lemma)

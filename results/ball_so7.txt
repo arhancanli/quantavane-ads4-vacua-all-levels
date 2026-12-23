@@ -1,0 +1,32 @@
+[   0] integer identities: linear and quadratic constraint, structure constants, sign of T, sign changes: OK
+[   0] so7 refined point agrees with Table I, largest difference 1.9e-109
+[   0] so7 V (units of 2011.08542) [-19.6149072902 +/- 2.26e-11]  -3/V [0.6117795931 +/- 3.47e-11]  equal to the superpotential formula
+[  13] so7 dimension of the invariant sector 14  |gradient| <= 3.943e-58  beta <= 1.788e+01  K3 <= 3.389e+03  eta <= 1.118e-57  beta K3 eta <= 6.776e-53
+[  13] so7 exact critical point within 2.236e-57 of the point used
+[  14] so7 mass^2 L^2 at level 0, two lowest and two highest: [-2.4 -2.4  2.4  6. ]
+[  14] so7 levels >= 2, block 0, dimension 182: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00262)
+[  14] so7 levels >= 2, block 1, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00262)
+[  14] so7 levels >= 2, block 2, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00262)
+[  14] so7 levels >= 2, block 3, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00262)
+[  14] so7 levels >= 2, block 4, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00262)
+[  14] so7 levels >= 2, block 5, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00262)
+[  14] so7 levels >= 2, block 6, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00262)
+[  14] so7 levels >= 2, block 7, dimension 194: positive, smallest eigenvalue > 9.766e-04 (numerically 0.00262)
+[  14] so7 lowest A L^2, polynomials of degree 1, block 0, dimension 62: NOT CERTIFIED (numerically -2.40000)
+[  14] so7 lowest A L^2, polynomials of degree 1, block 1, dimension 62: NOT CERTIFIED (numerically -2.40000)
+[  14] so7 lowest A L^2, polynomials of degree 1, block 2, dimension 62: NOT CERTIFIED (numerically -2.40000)
+[  14] so7 lowest A L^2, polynomials of degree 1, block 3, dimension 62: NOT CERTIFIED (numerically -2.40000)
+[  14] so7 lowest A L^2, polynomials of degree 1, block 4, dimension 56: NOT CERTIFIED (numerically -2.40000)
+[  14] so7 lowest A L^2, polynomials of degree 1, block 5, dimension 62: NOT CERTIFIED (numerically -2.40000)
+[  14] so7 lowest A L^2, polynomials of degree 1, block 6, dimension 62: NOT CERTIFIED (numerically -2.40000)
+[  14] so7 lowest A L^2, polynomials of degree 1, block 7, dimension 62: NOT CERTIFIED (numerically -2.40000)
+[  14] so7 lowest A L^2, polynomials of degree 0, block 0, dimension 14: NOT CERTIFIED (numerically -2.40000)
+[  14] so7 lowest A L^2, polynomials of degree 0, block 1, dimension 8: NOT CERTIFIED (numerically -2.40000)
+[  15] so7 lowest A L^2, polynomials of degree 0, block 2, dimension 8: NOT CERTIFIED (numerically -2.40000)
+[  15] so7 lowest A L^2, polynomials of degree 0, block 3, dimension 8: NOT CERTIFIED (numerically -2.40000)
+[  15] so7 lowest A L^2, polynomials of degree 0, block 4, dimension 8: NOT CERTIFIED (numerically -2.40000)
+[  15] so7 lowest A L^2, polynomials of degree 0, block 5, dimension 8: NOT CERTIFIED (numerically -2.40000)
+[  15] so7 lowest A L^2, polynomials of degree 0, block 6, dimension 8: NOT CERTIFIED (numerically -2.40000)
+[  15] so7 lowest A L^2, polynomials of degree 0, block 7, dimension 8: NOT CERTIFIED (numerically -2.40000)
+[  15] so7 refused
+RESULT OK so7: refused (ball arithmetic, exact integer factorisations, 15 s)

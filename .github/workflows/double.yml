@@ -1,0 +1,60 @@
+name: Double precision
+on:
+  push:
+    paths: ['programs/radii/**', 'programs/check/**', '.github/workflows/double.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# Second proof (error radii, Cholesky factorisation with the criterion of Rump) and numerical check. The job control runs both at a vacuum with a known tachyon, which both must refuse.
+jobs:
+  vacua:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        key: [G2, a, b, c, d, e, f]
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy scipy
+      - name: Second proof
+        working-directory: programs/radii
+        run: |
+          python3 explore.py 4 ${{ matrix.key }} 2>&1 | tee out_explore.txt | tail -n 8
+          python3 prepare.py 2>&1 | tail -n 3
+          python3 cert.py ${{ matrix.key }} auto --eig 2>&1 | tee out_cert.txt
+          grep -q '^RESULT .*all levels stable' out_cert.txt
+      - name: Numerical check
+        working-directory: programs/check
+        run: |
+          python3 second_cert.py ${{ matrix.key }} auto 2>&1 | tee out_check.txt
+          grep -q '^RESULT .*all levels stable' out_check.txt
+  control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy scipy
+      - run: |
+          cd programs/radii
+          python3 explore.py 3 so7 2>&1 | tail -n 8
+          python3 prepare.py 2>&1 | tail -n 3
+          python3 cert.py so7 auto --eig 2>&1 | tee out_cert.txt
+          grep -q '^RESULT .*not certified' out_cert.txt
+          cp points.json ../check/points.json
+          cd ../check
+          python3 second_cert.py so7 auto 2>&1 | tee out_check.txt
+          grep -q '^RESULT .*not confirmed' out_check.txt
+          echo "both programs refuse the control"

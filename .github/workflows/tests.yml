@@ -1,0 +1,27 @@
+name: Known vacua
+on:
+  push:
+    paths: ['programs/tests/**', '.github/workflows/tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ['so8', 'n1', 'vac a', 'vac b', 'vac c', 'vac d', 'vac e', 'vac f']
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs/tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy scipy
+      - run: python3 known_vacua.py ${{ matrix.job }} 2>&1 | tee out_test.txt
+      - run: test "$(grep -c '^RESULT' out_test.txt)" -eq 1 && grep -q '^RESULT .* ok$' out_test.txt
