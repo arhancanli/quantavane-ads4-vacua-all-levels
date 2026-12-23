@@ -1,0 +1,17 @@
+N=1 G2 point z = 2^(-7/3)(1 + i sqrt 15): V -4.996764921629703 expected -4.996764921629706 gradient 6.7e-16
+(N1) level 1 rank Pi 196 physical 294 expected 294 worst deviation over the full list with multiplicities 3.7e-14 | lowest A -2.00000
+  computed -2x77 -0.75x64 0x77 1.55051x14 2.16667x27 3.58452x7 5.5x7 6.44949x14 9.41548x7
+  known    -2x77 -0.75x64 0x77 1.55051x14 2.16667x27 3.58452x7 5.5x7 6.44949x14 9.41548x7
+  M maps ker Pi into ker Pi: |Pi M Z|/(|Pi||M|) = 4.8e-16
+  reordered form with (a,b) = (-4,24), Proposition 3 of the paper: deviation 4.1e-14, lowest -2.00000
+  reordered form with (a,b) = (-4,-48), ratio 12 instead of -6: deviation 1.0e+01, lowest -6.94948
+  reordered form with (a,b) = (4,-24), sign of T reversed: deviation 3.9e+00, lowest 0.88763
+(G) N=1 G2 level 1 tau -1: spin-1 |M Pi^T L|/|Pi^T L| = 5.9e-15, spin-2 1.7e+01; gauge invariance gives (a,b) = (-4.000000, 24.000000), rel. residual 6.8e-16; tau +1: spin-1 |M Pi^T L|/|Pi^T L| = 1.5e+01, spin-2 2.3e+01
+(N1) level 2 rank Pi 756 physical 1134 expected 1134 worst deviation over the full list with multiplicities 8.0e-14 | lowest A -0.96633
+  computed -0.96633x182 0.89364x77 1.33333x189 2.29966x182 3.93059x64 4.66667x77 5.4397x77 5.91667x64 6.39337x54 8.83333x27 9.66667x14 9.90275x64 11.4635x1 12.1667x7 13.2733x54 19.8698x1
+  known    -0.96633x182 0.89364x77 1.33333x189 2.29966x182 3.93059x64 4.66667x77 5.4397x77 5.91667x64 6.39337x54 8.83333x27 9.66667x14 9.90275x64 11.4635x1 12.1667x7 13.2733x54 19.8698x1
+  M maps ker Pi into ker Pi: |Pi M Z|/(|Pi||M|) = 6.1e-16
+  reordered form with (a,b) = (-4,24), Proposition 3 of the paper: deviation 8.7e-14, lowest -0.96633
+  reordered form with (a,b) = (-4,-48), ratio 12 instead of -6: deviation 6.4e+01, lowest -65.02385
+  reordered form with (a,b) = (4,-24), sign of T reversed: deviation 1.2e+01, lowest -12.51435
+RESULT n1 levels (1, 2) ok

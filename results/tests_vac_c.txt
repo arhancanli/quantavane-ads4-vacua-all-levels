@@ -1,0 +1,7 @@
+c V -5.87817244006538 gradient 2.581268532253489e-15 lemma parameters [1.15, -0.06228571428571429, 0.11758370679892019] l0 5
+Q asymmetry 0.0e+00, smallest eigenvalue of Q 0.002400
+(G) c level 1 tau -1: spin-1 |M Pi^T L|/|Pi^T L| = 2.7e-14, spin-2 2.6e+01; gauge invariance gives (a,b) = (-4.000000, 24.000000), rel. residual 2.5e-15; tau +1: spin-1 |M Pi^T L|/|Pi^T L| = 2.2e+01, spin-2 3.6e+01
+(V) c level 1 asymmetry 0.0e+00 rank Pi 196 = 28 * 7.0 physical 294 lowest physical masses [-1.4906 -1.4906 -1.4906 -1.4906] lowest A -1.49060 lemma identity 2313.5164339 2313.5164339
+(G) c level 2 tau -1: spin-1 |M Pi^T L|/|Pi^T L| = 3.9e-14, spin-2 5.7e+01; gauge invariance gives (a,b) = (-4.000000, 24.000000), rel. residual 2.9e-15; tau +1: spin-1 |M Pi^T L|/|Pi^T L| = 3.4e+01, spin-2 3.3e+01
+(V) c level 2 asymmetry 1.8e-15 rank Pi 756 = 28 * 27.0 physical 1134 lowest physical masses [-0.7331 -0.7331 -0.7331 -0.7331] lowest A -0.73310 lemma identity 17758.4990169 17758.4990169
+RESULT vac c ok

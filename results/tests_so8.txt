@@ -1,0 +1,4 @@
+constraints 0.0 0.0 SO(8): V -6.0 gradient 1.942890293094024e-16
+(S) SO(8) level 1 rank Pi 224 physical 336 worst deviation with multiplicities 7.5e-15 -2.25x112 -1.25x224
+(S) SO(8) level 2 rank Pi 980 physical 1470 worst deviation with multiplicities 8.5e-14 -2x294 0x840 4x300 10x35 18x1
+RESULT so8 ok
